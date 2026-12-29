@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@fontsource-variable/public-sans";
+
+/* Design system: dark, calm and spacious, with one strong accent colour. */
+@theme {
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #0b0b0f;
+  --color-card: #141419;
+  --color-line: #2a2a31;
+  --color-ink: #fafafa;
+  --color-body: #d4d4d8;
+  --color-muted: #a1a1aa;
+  --color-accent: #ff3d73;
+  --color-accent-dark: #e8205a;
+  --color-mint: #173a31;
+  --color-mint-soft: #11241f;
+  --shadow-card: 0px 10px 30px -10px rgba(0, 0, 0, 0.6), 0px 0px 0px 1px rgba(255, 255, 255, 0.02);
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  /* Phones: a section settles into place when you stop near its top. */
+  scroll-snap-type: y proximity;
+}
+
+/* With a mouse or trackpad, ScrollEffects moves one section per scroll instead. */
+html.section-scroll {
+  scroll-snap-type: none;
+}
+
+[data-snap] {
+  scroll-snap-align: start;
+}
+
+/* Scroll-in animation: only once the script has started, so nothing hides without JavaScript. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; scroll-snap-type: none; }
+  .animate-marquee { animation: none; }
+}
+
+/* Card hover: an accent line along the left and bottom edges, and a small lift. */
+.card-hover {
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+.card-hover:hover,
+.card-hover:focus-within {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  box-shadow: -5px 5px 0 0 var(--color-accent);
+  transform: translate(3px, -3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-hover:hover,
+  .card-hover:focus-within { transform: none; }
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
